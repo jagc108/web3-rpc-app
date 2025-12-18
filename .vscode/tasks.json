@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build",
+      "type": "shell",
+      "command": "go build -o web3-rpc-app .",
+      "problemMatcher": ["$go"]
+    },
+    {
+      "label": "Run (text)",
+      "type": "shell",
+      "command": "./web3-rpc-app --rpc ${env:RPC_URL} --block ${env:BLOCK} --output text --top ${env:TOP}",
+      "dependsOn": ["Build"]
+    },
+    {
+      "label": "Run (json + jq)",
+      "type": "shell",
+      "command": "./web3-rpc-app --rpc ${env:RPC_URL} --block ${env:BLOCK} --output json --top ${env:TOP} | jq .",
+      "dependsOn": ["Build"]
+    },
+    {
+      "label": "Verify vs Etherscan (requires ETHERSCAN_API_KEY)",
+      "type": "shell",
+      "command": "make verify-etherscan BLOCK=${env:BLOCK} TOP=${env:TOP} RPC_URL=${env:RPC_URL}",
+      "dependsOn": ["Build"]
+    }
+  ]
+}

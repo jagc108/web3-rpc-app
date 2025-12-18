@@ -1,0 +1,4 @@
+web3-rpc-app
+*.exe
+.DS_Store
+.vscode/settings.json
